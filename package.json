@@ -1,0 +1,17 @@
+{
+  "name": "npm-eacces-why",
+  "version": "0.1.0",
+  "description": "Find out why npm says \"EACCES: permission denied\": global folder, cache, node_modules, project folder or port. Shows the owner of the folder and a fix without sudo npm.",
+  "keywords": ["npm", "eacces", "permission-denied", "npm-install", "npm-cache", "node-modules", "sudo-npm", "docker", "troubleshooting", "cli"],
+  "homepage": "https://github.com/saizul/npm-eacces-why",
+  "repository": { "type": "git", "url": "git+https://github.com/saizul/npm-eacces-why.git" },
+  "license": "MIT",
+  "author": "Saizul Amin (https://saizul.com/)",
+  "type": "module",
+  "bin": { "npm-eacces-why": "bin/npm-eacces-why.js" },
+  "exports": "./lib/index.js",
+  "files": ["bin", "lib"],
+  "os": ["!win32"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" }
+}

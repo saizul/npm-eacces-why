@@ -1,0 +1,4 @@
+node_modules/
+*.tgz
+*.heapsnapshot
+.DS_Store
