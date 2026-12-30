@@ -6,7 +6,7 @@ set -euo pipefail
 u() { su node -s /bin/bash -c "cd ~; $*"; }
 check() { # expected place, then the command that fails
   local want=$1; shift
-  u "$* > ~/log 2>&1" && { echo "worked: $*"; exit 1; }
+  u "$* > ~/log 2>&1" && { echo "worked: $*"; u 'npm -v; cat ~/log; ls -la p p/node_modules'; exit 1; }
   local got; got=$(u "node /w/bin/npm-eacces-why.js --log ~/log --json || true" | node -p 'JSON.parse(require("fs").readFileSync(0)).where')
   echo "$want  $got  <- $*"
   [[ $got == "$want" ]]
