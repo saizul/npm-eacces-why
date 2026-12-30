@@ -19,13 +19,13 @@ mkdir -p /srv/app; echo '{"name":"a","version":"1.0.0"}' > /srv/app/package.json
 check project 'cd /srv/app; npm install is-odd'
 u 'mkdir p; cd p; npm init -y; npm install is-odd' > /dev/null
 [[ $(state node_modules p) == ok ]]
-chown -R root /home/node/p/node_modules
+chown -R root:root /home/node/p/node_modules
 check node_modules 'cd p; npm install is-even'
 [[ $(state node_modules p) == problem ]]
-chown -R root /home/node/.npm
+chown -R root:root /home/node/.npm
 [[ $(state cache) == problem ]]
 check cache 'mkdir -p q; cd q; npm install is-number'
-chown -R node /home/node/.npm
+chown -R node:node /home/node/.npm
 [[ $(state cache) == ok ]]
 IN
 echo "OK $1"
